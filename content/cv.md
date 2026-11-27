@@ -4,8 +4,6 @@
 
 Full-stack development, cloud and systems.
 
-[Download CV · PDF](../assets/cv/Alvin-Phiri-CV.pdf)
-
 ## Contact
 
 - +263 785 865 565
@@ -16,22 +14,35 @@ Full-stack development, cloud and systems.
 
 ## Professional Summary
 
-Computer Science graduate and software engineer with hands-on experience developing a full-stack real-estate platform. My work spans frontend and backend application development, REST APIs, relational databases, authentication and authorization, containerized deployment, reverse-proxy configuration, cloud-related infrastructure, background processing, and supporting technical documentation. Town Ruins is the primary project record for this experience; the available artifacts establish implemented work, but do not establish a current live runtime, production outcomes, or personal ownership of the product.
+Computer Science graduate and software engineer working across full-stack application development, REST APIs, relational databases, authentication and authorization, containerized deployment, cloud configuration, and technical documentation. Selected projects include LoanApp, Tenga Inventory POS, WashWiki, and Student Housing Archive (SHA). Repository evidence and live deployment status are presented separately.
 
 ## Engineering Experience
 
-### Town Ruins — Real-Estate Marketplace
+### LoanApp — Microfinance Loan Processing
 
-Software engineering contribution across a full-stack real-estate marketplace. The available source and documentation support the following evidence-safe description:
+- React/TypeScript frontend and Express.js/TypeScript backend
+- Prisma and PostgreSQL persistence
+- JWT authentication, role-based access, branch isolation, workflow enforcement, and audit trails
+- Application submission, verification, approval, SLA tracking, notifications, and document workflows
 
-- Developed and maintained application functionality across a React/TypeScript frontend and Node.js/Express backend.
-- Implemented REST API routes, database-backed workflows, property and listing lifecycle functionality, and API integration.
-- Worked with Prisma, PostgreSQL schema and migration artifacts, authentication, password hashing, role-aware authorization, and ownership checks.
-- Implemented payment provider and webhook paths, payment-related reconciliation code, notifications, and background worker code.
-- Worked with Docker, Docker Compose, Nginx, Linux environments, environment configuration, and AWS-related deployment/S3 configuration.
-- Produced and maintained technical and operational documentation covering system structure, deployment procedures, runbooks, and troubleshooting.
+### Tenga Inventory POS — Inventory and Point-of-Sale
 
-These statements describe implemented artifacts and contribution-oriented experience. They do not claim Amazon Aurora, a verified live production system, unsupported metrics, sole Git-proven authorship, or personal Town Ruins/HWEVA IP ownership.
+- React/TypeScript and FastAPI/SQLAlchemy implementation
+- PostgreSQL, Alembic migrations, Docker Compose, and Nginx
+- Inventory, POS, stock movement, sale, and cash-session workflows
+- Active-development status; full production acceptance and live provider behavior remain pending
+
+### WashWiki — Sanitation Education Knowledge Store
+
+- Shona-first bilingual sanitation, water-safety, handwashing, and disease-prevention content
+- Structured JSON content model for downstream chatbot and API retrieval
+- JavaScript content store and Node.js tests
+
+### Student Housing Archive (SHA) — Student Housing Marketplace
+
+- Next.js 14, MongoDB, NextAuth, Ably Realtime, MEGA storage, and AWS Amplify configuration
+- Listing, application, forum, inbox, notification, and administration workflows
+- End-to-end test coverage and documented MVP limitations
 
 ## Technical Skills
 
@@ -61,9 +72,21 @@ Git · GitHub · CI/CD workflow configuration · API integration · System docum
 
 ## Selected Project
 
-### Town Ruins
+### LoanApp
 
-A full-stack property marketplace developed and maintained as part of software engineering work. Its inspectable artifacts span frontend and backend components, APIs, PostgreSQL/Prisma persistence, authentication and authorization, payment and notification workflows, Docker/Nginx configuration, and supporting documentation.
+A microfinance loan-processing platform with role-specific interfaces, application workflows, verification and approval queues, audit events, and branch-level access.
+
+### Tenga Inventory POS
+
+An active-development inventory and point-of-sale system with a React frontend, FastAPI backend, PostgreSQL persistence, migrations, and containerized deployment.
+
+### WashWiki
+
+A structured bilingual sanitation education knowledge store for rural communities in Bikita District.
+
+### Student Housing Archive (SHA)
+
+A student housing marketplace for Mutare, covering listings, applications, forum activity, messaging, notifications, and administration.
 
 ## Education
 
@@ -78,4 +101,3 @@ Bachelor of Science in Computer Science · 2021–2025 · GPA: 3.32/4.00
 - **Database engineering:** relational modelling, PostgreSQL, migrations, and application/database integration.
 - **Infrastructure and deployment:** Dockerized service composition, Nginx configuration, Linux environments, AWS-related configuration, and environment management.
 - **Systems thinking:** understanding application services, databases, networking, deployment configuration, and operational processes as one system.
-

@@ -6,7 +6,7 @@ I am Alvin Phiri, a Computer Science graduate and Software Engineer based in Zim
 
 My hands-on work spans application and infrastructure layers: frontend and backend development, REST APIs, relational databases, authentication and authorization, containerized deployment, Linux systems, and operational troubleshooting.
 
-The primary engineering project documented here is [Town Ruins](app.townruins.com), a full-stack real-estate marketplace. It provides the deepest available evidence of how I work across a system rather than only within one application layer.
+The primary engineering records documented here cover LoanApp, Tenga Inventory POS, WashWiki, and Student Housing Archive (SHA). They provide concrete evidence across loan-processing workflows, inventory and point-of-sale systems, sanitation knowledge, and student housing applications.
 
 ## Current direction
 
@@ -21,4 +21,4 @@ These are development areas, not claims of specialist seniority. The portfolio s
 
 ## Evidence level
 
-**Working** — The portfolio documents implemented software and infrastructure work, with Town Ruins as the primary technical evidence. The source repository and documentation links identify the artifacts behind the project claims.
+**Working** — The portfolio distinguishes repository evidence, accessible live URLs, in-progress functionality, and unverified production claims. The source repository and documentation links identify the artifacts behind the project descriptions.

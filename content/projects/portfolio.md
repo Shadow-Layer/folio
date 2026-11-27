@@ -49,7 +49,10 @@ All durable knowledge lives in Markdown files under `/content/`:
 ```
 about.md                 — Identity
 design-philosophy.md     — The principles
-projects/town-ruins.md   — Primary project evidence
+projects/loanapp.md       — Loan-processing application
+projects/tenga.md         — Inventory and point-of-sale application
+projects/washwiki.md      — Sanitation education knowledge store
+projects/sha.md           — Student housing marketplace
 projects/portfolio.md    — This file
 opportunities/           — Opportunity authoring guide and brief template
 research.md              — Technical thinking
@@ -79,7 +82,7 @@ Users discover depth through interaction:
 2. **Topics:** Menu of areas (About, Projects, Opportunities, Philosophy, Research, CV, Contact)
 3. **Collection:** Project or opportunity listings
 4. **Content:** Individual topic, project, opportunity brief, or supporting record
-5. **Deeper:** Town Ruins subsystem nodes, then verified project documentation and evidence
+5. **Deeper:** Project records with repository, live-link, and status evidence
 
 Each layer is optional. Casual visitors see identity and projects. Technical visitors access depth.
 

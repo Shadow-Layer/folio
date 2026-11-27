@@ -14,6 +14,6 @@ These topics describe active development and questions being explored. They shou
 
 ## Connection to implemented work
 
-Town Ruins provides concrete material for studying these questions: authentication and authorization, relational persistence, background processing, payment integration, containerized services, reverse-proxy configuration, and operational documentation.
+The current project records provide concrete material for studying authentication and authorization, relational persistence, background processing, structured knowledge retrieval, containerized services, real-time messaging, and operational documentation.
 
 The portfolio itself is a smaller implementation exercise in state-driven interaction, progressive disclosure, and content that remains readable outside the interface.
