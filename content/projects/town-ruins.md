@@ -1,6 +1,6 @@
 # Town Ruins
 
-Town Ruins is a full-stack real-estate marketplace. It is the portfolio's deepest project because the available source and documentation cover application behavior, persistence, deployment configuration, and operations.
+Town Ruins is a full-stack real-estate marketplace with a detailed case study covering application behavior, persistence, deployment configuration, and operations. It remains available as an additional project record.
 
 ## Overview
 

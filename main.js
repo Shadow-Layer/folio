@@ -305,15 +305,16 @@ function renderInitial() {
     </header>
     <nav class="destination-grid" aria-label="Portfolio destinations">
       <button class="destination-card destination-folio" type="button" data-destination="folio">
-        <span class="destination-label"><span>01</span> Engineering <span class="destination-label-end">Folio / Selected work</span></span>
+        <span class="destination-label"><span>01</span> Engineering <span class="destination-label-end">Folio / Selected projects</span></span>
         <span class="destination-title">I build things<br>that work.</span>
-        <span class="folio-structure" aria-hidden="true">
-          <span class="folio-structure-caption">SYSTEMS / BUILT &amp; TESTED</span>
-          <span class="folio-structure-lines"><i></i><i></i><i></i><i></i></span>
-          <span class="folio-structure-node">INPUT <b>→</b> OUTCOME</span>
+        <span class="folio-project-preview" aria-hidden="true">
+          <span class="folio-structure-caption">APPLICATION PROJECTS / 04</span>
+          <span class="folio-project-names">
+            <i>LoanApp</i><i>Tenga Inventory</i><i>Wash-wiki</i><i>SHA</i>
+          </span>
         </span>
-        <span class="destination-description">Explore the projects, systems, experiments and engineering decisions behind my work.</span>
-        <span class="destination-action">GET INTO THE WORK <span aria-hidden="true">↗</span></span>
+        <span class="destination-description">Open concise project profiles with application links, source evidence and verification notes.</span>
+        <span class="destination-action">VIEW FOUR PROJECTS <span aria-hidden="true">↗</span></span>
       </button>
       <button class="destination-card destination-opportunities" type="button" data-destination="opportunities">
         <span class="destination-label"><span>02</span> Career <span class="destination-label-end">The opportunity board</span></span>
@@ -342,9 +343,8 @@ function renderInitial() {
     </nav>
   `;
   stage.appendChild(home);
-  home.querySelector('[data-destination="folio"]').addEventListener('click', async () => {
-    await loadManifest();
-    setState({ view: 'topics' });
+  home.querySelector('[data-destination="folio"]').addEventListener('click', () => {
+    setState({ view: 'projects' });
   });
   home.querySelector('[data-destination="opportunities"]').addEventListener('click', () => {
     setState({ view: 'opportunities' });
@@ -748,6 +748,8 @@ async function showProjectsList() {
   setStageBusy(false);
   stage.classList.remove('stage-opportunities');
   const projects = data.items.filter(i => i.path.startsWith('projects/') && !i.parent);
+  const featuredProjects = projects.filter(project => project.featured === true);
+  const otherProjects = projects.filter(project => project.featured !== true);
 
   stage.innerHTML = '';
   const wrap = document.createElement('section');
@@ -755,8 +757,8 @@ async function showProjectsList() {
   wrap.innerHTML = `
     <header class="view-heading">
       <p class="kicker">Engineering evidence <span aria-hidden="true">—</span> 03</p>
-      <h1>Projects, examined.</h1>
-      <p>Open a record to move from the surface into its supporting material.</p>
+      <h1>Four applications, examined.</h1>
+      <p>Open a live application or repository, then read the evidence and verification notes behind each profile.</p>
     </header>
   `;
 
@@ -773,45 +775,127 @@ async function showProjectsList() {
     return;
   }
 
-  const list = document.createElement('div');
-  list.className = 'archive-list project-list';
+  if (featuredProjects.length) {
+    const featuredHeading = document.createElement('h2');
+    featuredHeading.className = 'project-showcase-heading';
+    featuredHeading.textContent = 'Featured applications';
+    wrap.appendChild(featuredHeading);
 
-  for (const [index, p] of projects.entries()) {
-    const d = document.createElement('button');
-    d.className = 'archive-entry';
-    d.type = 'button';
-    d.setAttribute('aria-label', `Open ${p.title || 'project record'}`);
+    const grid = document.createElement('div');
+    grid.className = 'project-showcase-grid';
 
-    const number = document.createElement('span');
-    number.className = 'entry-number';
-    number.textContent = String(index + 1).padStart(2, '0');
-    number.setAttribute('aria-hidden', 'true');
-    d.appendChild(number);
+    for (const [index, project] of featuredProjects.entries()) {
+      const card = document.createElement('article');
+      card.className = 'project-showcase-card';
 
-    const copy = document.createElement('span');
-    copy.className = 'entry-copy';
-    const h = document.createElement('span');
-    h.className = 'entry-title';
-    h.textContent = p.title || p.path.replace(/^projects\//, '').replace('.md', '');
-    copy.appendChild(h);
+      const number = document.createElement('p');
+      number.className = 'project-card-number';
+      number.textContent = `PROJECT / ${String(index + 1).padStart(2, '0')}`;
+      card.appendChild(number);
 
-    const pmuted = document.createElement('span');
-    pmuted.className = 'entry-summary';
-    pmuted.textContent = p.summary || '';
-    copy.appendChild(pmuted);
-    d.appendChild(copy);
+      const title = document.createElement('h3');
+      title.className = 'project-card-title';
+      title.textContent = project.title || project.path.replace(/^projects\//, '').replace('.md', '');
+      card.appendChild(title);
 
-    const arrow = document.createElement('span');
-    arrow.className = 'entry-arrow';
-    arrow.textContent = '→';
-    arrow.setAttribute('aria-hidden', 'true');
-    d.appendChild(arrow);
+      const summary = document.createElement('p');
+      summary.className = 'project-card-summary';
+      summary.textContent = project.summary || '';
+      card.appendChild(summary);
 
-    d.addEventListener('click', () => {
-      setState({ view: 'content', selected: p.path });
-    });
+      if (project.technologySummary) {
+        const technologies = document.createElement('p');
+        technologies.className = 'project-card-technologies';
+        technologies.textContent = `Technology: ${project.technologySummary}`;
+        card.appendChild(technologies);
+      }
 
-    list.appendChild(d);
+      if (project.status) {
+        const status = document.createElement('p');
+        status.className = 'project-card-status';
+        status.textContent = project.status;
+        card.appendChild(status);
+      }
+
+      const actions = document.createElement('div');
+      actions.className = 'project-card-actions';
+      if (project.liveUrl) {
+        const liveLink = document.createElement('a');
+        liveLink.href = project.liveUrl;
+        liveLink.target = '_blank';
+        liveLink.rel = 'noopener noreferrer';
+        liveLink.textContent = 'Open application';
+        actions.appendChild(liveLink);
+      }
+      if (project.sourceUrl) {
+        const sourceLink = document.createElement('a');
+        sourceLink.href = project.sourceUrl;
+        sourceLink.target = '_blank';
+        sourceLink.rel = 'noopener noreferrer';
+        sourceLink.textContent = 'Source repository';
+        actions.appendChild(sourceLink);
+      }
+
+      const notesButton = document.createElement('button');
+      notesButton.type = 'button';
+      notesButton.textContent = 'Project notes';
+      notesButton.addEventListener('click', () => {
+        setState({ view: 'content', selected: project.path });
+      });
+      actions.appendChild(notesButton);
+      card.appendChild(actions);
+      grid.appendChild(card);
+    }
+
+    wrap.appendChild(grid);
+  }
+
+  if (otherProjects.length) {
+    const otherHeading = document.createElement('h2');
+    otherHeading.className = 'other-projects-heading';
+    otherHeading.textContent = 'Other project records';
+    wrap.appendChild(otherHeading);
+
+    const list = document.createElement('div');
+    list.className = 'archive-list project-list';
+
+    for (const [index, project] of otherProjects.entries()) {
+      const entry = document.createElement('button');
+      entry.className = 'archive-entry';
+      entry.type = 'button';
+      entry.setAttribute('aria-label', `Open ${project.title || 'project record'}`);
+
+      const number = document.createElement('span');
+      number.className = 'entry-number';
+      number.textContent = String(index + 1).padStart(2, '0');
+      number.setAttribute('aria-hidden', 'true');
+      entry.appendChild(number);
+
+      const copy = document.createElement('span');
+      copy.className = 'entry-copy';
+      const title = document.createElement('span');
+      title.className = 'entry-title';
+      title.textContent = project.title || project.path.replace(/^projects\//, '').replace('.md', '');
+      copy.appendChild(title);
+
+      const summary = document.createElement('span');
+      summary.className = 'entry-summary';
+      summary.textContent = project.summary || '';
+      copy.appendChild(summary);
+      entry.appendChild(copy);
+
+      const arrow = document.createElement('span');
+      arrow.className = 'entry-arrow';
+      arrow.textContent = '→';
+      arrow.setAttribute('aria-hidden', 'true');
+      entry.appendChild(arrow);
+
+      entry.addEventListener('click', () => {
+        setState({ view: 'content', selected: project.path });
+      });
+      list.appendChild(entry);
+    }
+    wrap.appendChild(list);
   }
 
   const back = document.createElement('button');
@@ -819,7 +903,6 @@ async function showProjectsList() {
   back.innerHTML = '<span aria-hidden="true">←</span> Return to index';
   back.className = 'return-link';
   back.addEventListener('click', () => setState({ view: 'topics' }));
-  wrap.appendChild(list);
   wrap.appendChild(back);
   stage.appendChild(wrap);
   focusStage();

@@ -2,6 +2,45 @@
   "items": [
     { "path": "about.md", "title": "About / Identity", "summary": "Alvin Phiri — Software Engineer. Computer Science, full-stack systems, infrastructure, and systems thinking." },
     { "path": "design-philosophy.md", "title": "Design Philosophy", "summary": "Seven principles: state-driven execution, progressive disclosure, knowledge-first, resource-aware, evidence-first, interaction as navigation, complexity containment." },
+    {
+      "path": "projects/loanapp.md",
+      "title": "LoanApp",
+      "summary": "Field-first loan workflow for microfinance teams: loan officers prepare submissions, team leaders verify them, and credit committees record final decisions.",
+      "featured": true,
+      "liveUrl": "https://loanapp.alvinphiri.online",
+      "sourceUrl": "https://github.com/Shadow-Layer/LoanApp",
+      "technologySummary": "React, Express.js, TypeScript, Prisma, PostgreSQL, JWT",
+      "status": "The README describes active development (August 2026); the supplied URL currently identifies itself as OurStory, not LoanApp."
+    },
+    {
+      "path": "projects/tenga-inventory.md",
+      "title": "Tenga Inventory",
+      "summary": "The live page identifies the application as Tenga Inventory POS. Available evidence does not establish its feature set or implementation stack.",
+      "featured": true,
+      "liveUrl": "https://tenga.alvinphiri.online",
+      "technologySummary": "Not established from available sources",
+      "status": "The page title is reachable; interactive behavior and a source repository could not be verified."
+    },
+    {
+      "path": "projects/wash-wiki.md",
+      "title": "Wash-wiki",
+      "summary": "Shona-first sanitation guidance for Bikita, organized around water safety, handwashing, sanitation, and disease prevention.",
+      "featured": true,
+      "liveUrl": "https://washwiki.alvinphiri.online",
+      "sourceUrl": "https://github.com/Shadow-Layer/washwiki",
+      "technologySummary": "Python, Flask, structured JSON content",
+      "status": "The live page identifies itself as Wash Wiki Chat; interactive behavior and persistent session storage were not verified."
+    },
+    {
+      "path": "projects/sha.md",
+      "title": "SHA - Student Housing Archive",
+      "summary": "A community-driven housing marketplace for university students in Mutare, with listings, applications, and communication features documented in the repository.",
+      "featured": true,
+      "liveUrl": "https://sha.alvinphiri.online",
+      "sourceUrl": "https://github.com/Shadow-Layer/SHA",
+      "technologySummary": "Next.js 14, MongoDB, AWS Amplify, MEGA storage, Ably Realtime",
+      "status": "The repository documents an MVP; the supplied live URL timed out during verification."
+    },
     { "path": "projects/town-ruins.md", "title": "Town Ruins", "summary": "Full-stack rental marketplace case study: application, APIs, PostgreSQL, payments, workers, Docker, Nginx, and operations." },
     { "path": "projects/town-ruins-system.md", "parent": "projects/town-ruins.md", "title": "System", "summary": "Frontend, backend, persistence, and service boundaries." },
     { "path": "projects/town-ruins-backend.md", "parent": "projects/town-ruins-system.md", "title": "Backend", "summary": "Express APIs, domain controllers, persistence, and workflow boundaries." },
