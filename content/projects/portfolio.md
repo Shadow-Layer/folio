@@ -49,12 +49,8 @@ All durable knowledge lives in Markdown files under `/content/`:
 ```
 about.md                 — Identity
 design-philosophy.md     — The principles
-projects/loanapp.md      — Featured loan workflow application
-projects/tenga-inventory.md — Featured inventory / POS application
-projects/wash-wiki.md    — Featured sanitation knowledge application
-projects/sha.md          — Featured student housing marketplace
-projects/town-ruins.md   — Preserved detailed project case study
-projects/portfolio.md   — This file
+projects/town-ruins.md   — Primary project evidence
+projects/portfolio.md    — This file
 opportunities/           — Opportunity authoring guide and brief template
 research.md              — Technical thinking
 contact.md               — Contact methods
@@ -82,10 +78,8 @@ Users discover depth through interaction:
 1. **Initial:** Identity card + "Explore" button
 2. **Topics:** Menu of areas (About, Projects, Opportunities, Philosophy, Research, CV, Contact)
 3. **Collection:** Project or opportunity listings
-4. **Content:** Individual topic, project profile, opportunity brief, or supporting record
-5. **Deeper:** Project-specific documentation and evidence; Town Ruins retains its subsystem records
-
-The four featured applications lead the Projects view. Their links, technology summaries, and deployment caveats are indexed in `manifest.json`; profile details remain in Markdown. Other project records, including Town Ruins, remain available below the featured showcase.
+4. **Content:** Individual topic, project, opportunity brief, or supporting record
+5. **Deeper:** Town Ruins subsystem nodes, then verified project documentation and evidence
 
 Each layer is optional. Casual visitors see identity and projects. Technical visitors access depth.
 
